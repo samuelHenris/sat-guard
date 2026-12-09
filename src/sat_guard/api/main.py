@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request
 
 from sat_guard.models.persistence import load_model
 
+import numpy as np
 import pandas as pd
 
 from fastapi import HTTPException
@@ -37,6 +38,46 @@ DEFAULT_MODEL_PATH = Path(
     "artifacts/cadc0872_random_forest.joblib"
 )
 
+def prepare_for_serving(artifact: dict) -> dict:
+    """Configure a loaded model artifact for request-by-request scoring.
+
+    The model is trained with n_jobs=-1, which made every request
+    start a joblib thread pool; for one row that cost far more than
+    the trees themselves (see perf/RESULTS.md). Score each request
+    on one thread; concurrency comes from the server's request
+    threads and worker processes instead.
+    """
+
+    if hasattr(artifact["model"], "set_params"):
+        artifact["model"].set_params(n_jobs=1)
+
+    return artifact
+
+
+def run_inference(artifact: dict, features: dict) -> tuple[int, float]:
+    """Return (prediction, anomaly probability) for one segment."""
+
+    columns = artifact["feature_columns"]
+
+    X = pd.DataFrame(
+        [{name: features[name] for name in columns}],
+        columns=columns,
+    )
+
+    model = artifact["model"]
+
+    # One pass through the forest. RandomForestClassifier.predict
+    # is argmax over predict_proba, so this gives the same label
+    # as calling predict() and predict_proba() separately.
+    probabilities = model.predict_proba(X)[0]
+    classes = list(model.classes_)
+
+    prediction = int(classes[int(np.argmax(probabilities))])
+    anomaly_probability = float(probabilities[classes.index(1)])
+
+    return prediction, anomaly_probability
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Load the trained model once at startup."""
@@ -53,7 +94,7 @@ async def lifespan(app: FastAPI):
             f"Model artifact not found: {model_path}"
         )
 
-    artifact = load_model(model_path)
+    artifact = prepare_for_serving(load_model(model_path))
     app.state.model_artifact = artifact
 
     print(
@@ -137,22 +178,8 @@ def predict(
 
         features = extract_segment_features(frame)
 
-        columns = artifact["feature_columns"]
-
-        X = pd.DataFrame(
-            [{name: features[name] for name in columns}],
-            columns=columns,
-        )
-
-        model = artifact["model"]
-
-        prediction = int(model.predict(X)[0])
-
-        probabilities = model.predict_proba(X)[0]
-        anomaly_index = list(model.classes_).index(1)
-
-        anomaly_probability = float(
-            probabilities[anomaly_index]
+        prediction, anomaly_probability = run_inference(
+            artifact, features
         )
 
     classification = (
