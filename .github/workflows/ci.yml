@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+
+  performance:
+    # Catches performance regressions in the prediction path before merge.
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -e ".[dev,perf]"
+
+      - name: Train stand-in model (same forest settings as the real one)
+        run: python perf/make_ci_model.py ci_model.joblib
+
+      - name: Benchmark the predict path, stage by stage
+        run: python perf/bench_predict.py --model ci_model.joblib --iterations 300 --json bench.json
+
+      - name: Short load test (4 users, 30 s)
+        run: python perf/run_load.py baseline --model ci_model.joblib --users 4 --duration 30 --json load.json
+
+      - name: Check against budgets
+        run: python perf/check_regression.py --bench bench.json --load load.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-results
+          path: |
+            bench.json
+            load.json

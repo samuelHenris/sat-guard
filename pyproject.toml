@@ -27,6 +27,15 @@ dev = [
     "pytest>=8",
     "ruff>=0.6",
 ]
+perf = [
+    "locust>=2.30",
+    "psutil>=5.9",
+    "py-spy>=0.4",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+# Tests import helper modules from scripts/ at the repo root.
+pythonpath = ["."]

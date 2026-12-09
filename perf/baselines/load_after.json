@@ -1,0 +1,18 @@
+{
+  "profile": "baseline",
+  "users": 8,
+  "duration_s": 45,
+  "predict_requests": 1492,
+  "predict_rps": 33.1,
+  "p50_ms": 230.0,
+  "p95_ms": 350.0,
+  "p99_ms": 400.0,
+  "max_ms": 512.0,
+  "error_rate": 0.0,
+  "server_cpu_pct_mean": 105.2,
+  "server_rss_mb_start": 240.4,
+  "server_rss_mb_end": 242.4,
+  "server_rss_mb_max": 242.4,
+  "server_threads_max": 28,
+  "cpu_count": 8
+}

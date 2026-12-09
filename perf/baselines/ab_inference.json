@@ -1,0 +1,13 @@
+{
+  "iterations": 400,
+  "old": {
+    "p50_ms": 78.63,
+    "p95_ms": 99.38
+  },
+  "new": {
+    "p50_ms": 32.28,
+    "p95_ms": 32.95
+  },
+  "speedup_p50": 2.44,
+  "prediction_mismatches": 0
+}
