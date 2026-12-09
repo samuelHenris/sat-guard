@@ -1,0 +1,89 @@
+{
+  "profile": "stress",
+  "steps": [
+    {
+      "users": 1,
+      "duration_s": 20,
+      "predict_requests": 859,
+      "predict_rps": 42.8,
+      "p50_ms": 21.0,
+      "p95_ms": 30.0,
+      "p99_ms": 33.0,
+      "max_ms": 84.2,
+      "error_rate": 0.0
+    },
+    {
+      "users": 2,
+      "duration_s": 20,
+      "predict_requests": 517,
+      "predict_rps": 25.8,
+      "p50_ms": 79.0,
+      "p95_ms": 110.0,
+      "p99_ms": 130.0,
+      "max_ms": 132.0,
+      "error_rate": 0.0
+    },
+    {
+      "users": 4,
+      "duration_s": 20,
+      "predict_requests": 470,
+      "predict_rps": 23.4,
+      "p50_ms": 160.0,
+      "p95_ms": 240.0,
+      "p99_ms": 300.0,
+      "max_ms": 380.9,
+      "error_rate": 0.0
+    },
+    {
+      "users": 8,
+      "duration_s": 20,
+      "predict_requests": 461,
+      "predict_rps": 23.0,
+      "p50_ms": 330.0,
+      "p95_ms": 470.0,
+      "p99_ms": 560.0,
+      "max_ms": 675.8,
+      "error_rate": 0.0
+    },
+    {
+      "users": 16,
+      "duration_s": 20,
+      "predict_requests": 455,
+      "predict_rps": 22.7,
+      "p50_ms": 640.0,
+      "p95_ms": 950.0,
+      "p99_ms": 1000.0,
+      "max_ms": 1178.0,
+      "error_rate": 0.0
+    },
+    {
+      "users": 32,
+      "duration_s": 20,
+      "predict_requests": 430,
+      "predict_rps": 22.0,
+      "p50_ms": 1300.0,
+      "p95_ms": 1900.0,
+      "p99_ms": 2500.0,
+      "max_ms": 2671.7,
+      "error_rate": 0.0
+    },
+    {
+      "users": 64,
+      "duration_s": 20,
+      "predict_requests": 406,
+      "predict_rps": 20.6,
+      "p50_ms": 2500.0,
+      "p95_ms": 5000.0,
+      "p99_ms": 8800.0,
+      "max_ms": 9952.3,
+      "error_rate": 0.0
+    }
+  ],
+  "server_cpu_pct_mean": 99.4,
+  "server_rss_mb_start": 229.8,
+  "server_rss_mb_end": 264.3,
+  "server_rss_mb_max": 264.3,
+  "server_threads_max": 60,
+  "cpu_count": 8,
+  "workers": 1
+}

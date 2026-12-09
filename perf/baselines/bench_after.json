@@ -1,0 +1,41 @@
+{
+  "validate": {
+    "p50_ms": 0.348,
+    "p95_ms": 0.86,
+    "p99_ms": 1.03,
+    "mean_ms": 0.419
+  },
+  "dataframe": {
+    "p50_ms": 1.236,
+    "p95_ms": 2.183,
+    "p99_ms": 2.868,
+    "mean_ms": 1.388
+  },
+  "features": {
+    "p50_ms": 1.808,
+    "p95_ms": 2.722,
+    "p99_ms": 2.773,
+    "mean_ms": 1.935
+  },
+  "inference": {
+    "p50_ms": 11.308,
+    "p95_ms": 18.3,
+    "p99_ms": 18.446,
+    "mean_ms": 12.118
+  },
+  "total": {
+    "p50_ms": 14.748,
+    "p95_ms": 23.515,
+    "p99_ms": 25.548,
+    "mean_ms": 15.86
+  },
+  "reference_forest": {
+    "p50_ms": 10.873,
+    "p95_ms": 17.676,
+    "p99_ms": 17.852,
+    "mean_ms": 11.657
+  },
+  "inference_to_reference_ratio": 1.04,
+  "iterations": 300,
+  "model_n_jobs": 1
+}

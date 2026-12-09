@@ -134,9 +134,21 @@ SAT-GUARD uses pytest for automated testing of data validation, feature extracti
 python -m pytest -q
 ```
 
-**Latest verification: 21 tests passed.**
+**Latest verification: 23 tests passed.** GitHub Actions runs the tests and a performance regression check on every push and pull request.
 
-## 6. Limitations & Future Work
+
+## 6. Performance & Reliability Testing
+
+Load, stress and endurance testing (Locust), profiling under load (py-spy), and a performance regression gate in CI. Full method and results: [perf/RESULTS.md](perf/RESULTS.md).
+
+- **Bottleneck found by profiling:** the model kept its training setting `n_jobs=-1`, so every single-row request started a thread pool across all cores, twice (`predict` and `predict_proba`). About 80% of prediction time was threads waiting.
+- **Fix:** serve the model single-threaded and run the forest once. Same predictions (0 of 400 differ).
+- **Result (1 worker, 8 users):** throughput 16 to 33 req/s, p50 latency 480 to 230 ms, p95 570 to 350 ms, server threads 108 to 28.
+- **Stress:** one worker peaks at 43 req/s with one request at a time; concurrency inside one process adds GIL contention, so capacity scales with worker processes.
+- **Endurance:** 10 minutes, 16,392 requests, 0 errors, memory flat (239 to 241 MB).
+- **CI gate:** fails if served inference costs more than 1.5x a single forest pass, a ratio that does not depend on machine speed. Re-introducing the bug gives 2.51 and fails the build.
+
+## 7. Limitations & Future Work
 
 SAT-GUARD is a ground-based engineering prototype, not a flight-qualified spacecraft monitoring system.
 
@@ -149,7 +161,7 @@ Current limitations include:
 
 Future work includes multi-channel anomaly detection, incremental inference, broader validation, and Kubernetes deployment.
 
-## 7. Author
+## 8. Author
 
 **Samuel Henry-Abiola**  
 MSc (Technology), Communications Engineering and Data Science  

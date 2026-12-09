@@ -1,0 +1,11 @@
+{
+  "_comment": "CI performance gates. See perf/RESULTS.md for how each limit was chosen.",
+  "bench": {
+    "max_inference_to_reference_ratio": 1.5,
+    "max_total_p50_ms": 150
+  },
+  "load": {
+    "max_error_rate": 0.0,
+    "max_p95_ms": 2000
+  }
+}
