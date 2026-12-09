@@ -35,3 +35,7 @@ perf = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+# Tests import helper modules from scripts/ at the repo root.
+pythonpath = ["."]
